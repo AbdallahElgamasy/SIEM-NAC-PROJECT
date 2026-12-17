@@ -1,104 +1,97 @@
-🛡️ SIEM–NAC Integration Project
+# 🛡️ SIEM–NAC Integration Project
 
-## 🚀 Overview
+## Overview
 
-This project demonstrates an automated cybersecurity system that integrates a SIEM platform with a Network Access Control (NAC) solution to detect and respond to threats in real time.
-The system follows a **Detect → Analyze → Respond** workflow to automatically isolate compromised devices and reduce incident response time.
+This project demonstrates the integration of a Security Information and Event Management (SIEM) platform with a Network Access Control (NAC) solution to support automated security response.
 
----
-## 🧠 Architecture
+It follows a **Detect → Analyze → Respond** workflow: security alerts are received from the SIEM, processed by a Python integration service, and translated into network access actions through the NAC platform.
 
-The system consists of three main components:
+## Architecture
 
-### 🔹 1. SIEM (Security Onion)
+The solution consists of three main components:
 
-* Monitors network traffic
-* Detects malicious activities
-* Generates security alerts
+### 1. SIEM — Security Onion
+- Monitors network activity.
+- Detects suspicious or potentially malicious behavior.
+- Generates security alerts for further processing.
 
-### 🔹 2. Integration Service (Python)
+### 2. Integration Service — Python
+- Receives and processes SIEM alerts.
+- Evaluates alert information and severity.
+- Determines the corresponding response action.
 
-* Processes alerts from SIEM
-* Determines the severity of threats
-* Decides the appropriate response
+### 3. NAC — PacketFence
+- Enforces network access policies.
+- Supports isolation of devices requiring investigation.
+- Uses VLAN-based network segmentation for quarantine workflows.
 
-### 🔹 3. NAC (PacketFence)
+## Workflow
 
-* Enforces security policies
-* Isolates compromised devices
-* Applies VLAN-based quarantine
+1. Security Onion identifies suspicious activity and generates an alert.
+2. The Python integration service receives and analyzes the alert.
+3. The service determines the appropriate response.
+4. PacketFence applies the network access action, such as moving a device into an isolation network.
 
----
-## 🔄 Workflow
+This workflow demonstrates how security monitoring can be connected to network-level enforcement to support incident response.
 
-1. SIEM detects suspicious or malicious activity
-2. Alerts are sent to the Python integration service
-3. The system analyzes the alert
-4. NAC enforces the response (e.g., device isolation)
+## Example Scenarios
 
-📌 **Automation reduces response time and limits attack spread**
+### Malware-related alert
+A suspicious activity alert can trigger an isolation workflow for the affected device.
 
----
-## 🧪 Use Cases
+### Brute-force-related alert
+Repeated suspicious authentication activity can be used as an input to the response workflow.
 
-### 🦠 Malware Detection
+> These scenarios describe the intended response workflow; actual detection depends on the SIEM rules and event data configured in the lab.
 
-* Threat detected by SIEM
-* Device is immediately isolated
+## Technologies Used
 
-### 🔐 Brute Force Attack
+- Security Onion (SIEM)
+- PacketFence (NAC)
+- Python
+- REST API
+- VLAN segmentation
+- Network security monitoring and response automation
 
-* Suspicious login attempts detected
-* Device is temporarily isolated
+## Project Screenshots
 
----
-## 🛠️ Technologies Used
+### System Overview
+<img width="1600" alt="System overview" src="https://github.com/user-attachments/assets/03ddc67e-5733-40ae-9368-1cb48207588d" />
 
-* Security Onion (SIEM)
-* PacketFence (NAC)
-* Python
-* VLAN Segmentation
-* REST API
+### Security Onion Monitoring
+<img width="1200" alt="SIEM monitoring" src="https://github.com/user-attachments/assets/91242e55-9a01-4317-be58-c0def078da7a" />
 
----
-## 📸 Project Screenshots
+### PacketFence Dashboard
+<img width="1200" alt="PacketFence dashboard" src="https://github.com/user-attachments/assets/2e27c811-124d-4b4d-8760-a43859f3920c" />
 
-*(<img width="962" height="983" alt="overview" src="https://github.com/user-attachments/assets/03ddc67e-5733-40ae-9368-1cb48207588d" />
-<img width="1200" height="1600" alt="siem-monitoring" src="https://github.com/user-attachments/assets/91242e55-9a01-4317-be58-c0def078da7a" />
-<img width="1200" height="1600" alt="packetfence-dashboard" src="https://github.com/user-attachments/assets/2e27c811-124d-4b4d-8760-a43859f3920c" />
-<img width="1600" height="1200" alt="attack-response" src="https://github.com/user-attachments/assets/557cb0ab-afb4-439a-b38c-5dab69f62e3b" />
-)*
+### Attack Response
+<img width="1600" alt="Attack response" src="https://github.com/user-attachments/assets/557cb0ab-afb4-439a-b38c-5dab69f62e3b" />
 
-* System overview
-* Security Onion monitoring
-* PacketFence dashboard
-* Attack response results
+## Key Outcomes
 
----
-## 🎯 Key Achievements
+- Integrated SIEM alert handling with a NAC response workflow.
+- Developed a Python-based integration component.
+- Demonstrated network isolation as a possible incident response action.
+- Applied network segmentation concepts to security enforcement.
 
-* Built an automated incident response system
-* Integrated SIEM with NAC using Python
-* Implemented real-time threat detection and response
-* Applied network segmentation for security enforcement
+## Skills Demonstrated
 
----
-## 💡 What I Learned
+- SIEM and security monitoring
+- Network Access Control (NAC)
+- Security automation and orchestration
+- Python-based API integration
+- Network segmentation
+- Incident response concepts
 
-* SIEM architecture and threat detection
-* Network Access Control (NAC) systems
-* Security automation and orchestration
-* Real-world SOC workflows
+## Future Improvements
 
----
-## 📌 Future Improvements
+- Extend and tune detection rules.
+- Integrate threat intelligence sources.
+- Improve alert correlation and response logic.
+- Explore AI-assisted prioritization of security events.
 
-* Add more advanced detection rules
-* Integrate threat intelligence feeds
-* Improve automation logic using AI
+## Author
 
----
-## 👨‍💻 Author
-
-**Abdallah Elgamasy**
-Software Engineering Student 
+**Abdallah Elgamasy**  
+Software Engineering Graduate  
+Computer Engineering M.Sc. Student — OSTİM Technical University
